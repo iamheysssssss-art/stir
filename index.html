@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="STIR 美業 Meta 廣告投放實戰課｜從 0 架設廣告、找到精準新客、建立可複製的獲客系統。" />
+  <title>STIR 美業 Meta 廣告投放實戰課</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f3fb;
+      --bg2:#efe7f8;
+      --ink:#1f1728;
+      --muted:#746a7f;
+      --purple:#7150c8;
+      --purple-2:#9e7ae5;
+      --purple-3:#d8c7f3;
+      --pink:#f2dce9;
+      --line:rgba(91,61,137,.13);
+      --glass:rgba(255,255,255,.62);
+      --white:#fff;
+      --shadow:0 25px 80px rgba(84,55,132,.14);
+      --shadow2:0 12px 36px rgba(84,55,132,.10);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(219,199,243,.65), transparent 28%),
+        radial-gradient(circle at 90% 7%, rgba(242,220,233,.65), transparent 25%),
+        linear-gradient(180deg,#faf8fd 0%,#f5effb 42%,#faf8fd 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(113,80,200,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(113,80,200,.035) 1px, transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 90%);
+      z-index:-2;
+    }
+
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px,calc(100% - 40px));margin:auto}
+    .section{padding:100px 0}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:13px; font-weight:800; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--purple);
+      margin-bottom:18px;
+    }
+    .eyebrow::before{
+      content:""; width:34px;height:1px;background:linear-gradient(90deg,var(--purple),transparent)
+    }
+
+    .nav{
+      position:fixed; top:18px; left:50%; transform:translateX(-50%);
+      width:min(1180px,calc(100% - 28px));
+      z-index:30;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:12px 14px 12px 18px;
+      background:rgba(255,255,255,.62);
+      border:1px solid rgba(255,255,255,.75);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:0 12px 38px rgba(88,61,123,.09);
+      border-radius:20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.03em}
+    .brand-mark{
+      width:35px;height:35px;border-radius:12px;
+      display:grid;place-items:center;color:white;
+      background:linear-gradient(135deg,var(--purple),#b895ef);
+      box-shadow:0 8px 20px rgba(113,80,200,.28);
+      font-weight:900;
+    }
+    .nav-links{display:flex;gap:24px;font-size:13px;color:#5f556a;font-weight:700}
+    .nav-cta,.btn-primary{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      background:linear-gradient(135deg,#4d2d95,#8060d5 62%,#b58fec);
+      color:#fff;border:none;border-radius:15px;padding:13px 20px;
+      font-weight:800; box-shadow:0 15px 35px rgba(87,56,160,.22);
+      transition:.3s ease;
+    }
+    .nav-cta:hover,.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 45px rgba(87,56,160,.28)}
+    .btn-secondary{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px 18px;border-radius:15px;border:1px solid var(--line);
+      background:rgba(255,255,255,.65);font-weight:800;color:#4d405c;
+      transition:.3s ease;
+    }
+    .btn-secondary:hover{transform:translateY(-2px);background:white}
+
+    .hero{padding:150px 0 70px;min-height:100vh;display:flex;align-items:center;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;max-width:900px}
+    .pill{
+      display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:999px;
+      background:rgba(255,255,255,.72); border:1px solid rgba(113,80,200,.15);
+      color:#604597;font-size:12px;font-weight:800;letter-spacing:.05em;
+      box-shadow:0 8px 30px rgba(113,80,200,.08);
+    }
+    .pulse{width:7px;height:7px;border-radius:50%;background:#8b62da;box-shadow:0 0 0 0 rgba(139,98,218,.5);animation:pulse 2s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(139,98,218,0)}100%{box-shadow:0 0 0 0 rgba(139,98,218,0)}}
+    h1{
+      margin:26px 0 20px;font-size:clamp(46px,6.2vw,84px);line-height:1.04;letter-spacing:-.045em;
+      font-weight:900;
+    }
+    .gradient-text{
+      background:linear-gradient(105deg,#231a2e 5%,#6242b8 56%,#bc8eaf);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero-sub{font-size:clamp(18px,2vw,24px);font-weight:800;line-height:1.5;margin-bottom:18px}
+    .hero-desc{font-size:16px;line-height:1.9;color:var(--muted);max-width:650px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .mini-proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;color:#6f6677;font-size:13px;font-weight:700}
+    .mini-proof span{display:flex;align-items:center;gap:7px}
+    .mini-proof i{width:7px;height:7px;border-radius:50%;background:var(--purple-2)}
+
+    .hero-visual{position:relative;min-height:590px}
+    .orb{position:absolute;border-radius:50%;filter:blur(10px);opacity:.68;animation:float 7s ease-in-out infinite}
+    .orb.one{width:220px;height:220px;background:#d6c5f1;top:10px;right:10px}
+    .orb.two{width:170px;height:170px;background:#f0d9e7;bottom:36px;left:10px;animation-delay:-2.2s}
+    @keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-16px) translateX(8px)}}
+    .dashboard{
+      position:absolute;inset:40px 10px 10px 35px;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(255,255,255,.9);
+      backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+      border-radius:34px; box-shadow:var(--shadow);
+      padding:22px;overflow:hidden;
+    }
+    .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .dots{display:flex;gap:6px}.dots span{width:8px;height:8px;border-radius:50%;background:#d8cbe8}
+    .dash-badge{font-size:11px;font-weight:800;padding:7px 10px;border-radius:999px;background:#f4effb;color:#7254b6}
+    .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .metric,.chart-card,.flow-card{
+      background:rgba(255,255,255,.75);border:1px solid rgba(99,70,144,.09);border-radius:20px;padding:16px;
+      box-shadow:0 10px 30px rgba(89,63,125,.07)
+    }
+    .metric small{color:#8a7f94;font-size:11px;font-weight:700}
+    .metric strong{display:block;font-size:27px;margin-top:4px}
+    .up{font-size:10px;color:#6a4fc0;font-weight:900}
+    .chart-card{margin-top:12px;height:170px;position:relative;overflow:hidden}
+    .chart-title{display:flex;justify-content:space-between;font-size:11px;color:#867b90;font-weight:800}
+    .chart{position:absolute;left:16px;right:16px;bottom:20px;height:105px}
+    .chart svg{width:100%;height:100%}
+    .flow-card{margin-top:12px}
+    .flow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .flow-node{flex:1;min-width:70px;padding:12px 8px;border-radius:13px;background:#f7f2fb;text-align:center;font-size:10px;font-weight:900;color:#5c4a76}
+    .arrow{color:#a997c0;font-size:12px}
+    .floating-tag{
+      position:absolute;background:white;border:1px solid rgba(113,80,200,.1);box-shadow:var(--shadow2);
+      padding:11px 14px;border-radius:16px;font-size:12px;font-weight:900;color:#5d4783;animation:float 6s ease-in-out infinite;
+    }
+    .floating-tag.t1{top:0;left:0}.floating-tag.t2{right:-12px;bottom:75px;animation-delay:-3s}
+
+    .ticker{
+      border-block:1px solid var(--line);
+      background:rgba(255,255,255,.48);overflow:hidden;
+    }
+    .ticker-track{display:flex;gap:48px;white-space:nowrap;padding:15px 0;animation:marquee 28s linear infinite;width:max-content}
+    .ticker span{font-size:12px;font-weight:900;color:#7c6d8a;letter-spacing:.08em}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    .section-title{font-size:clamp(34px,4vw,54px);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px;font-weight:900}
+    .section-desc{max-width:700px;color:var(--muted);font-size:16px;line-height:1.9}
+    .center{text-align:center}.center .section-desc{margin:0 auto}
+
+    .stir-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+    .stir-card{
+      min-height:280px;padding:24px;border-radius:26px;background:var(--glass);border:1px solid rgba(255,255,255,.9);
+      box-shadow:var(--shadow2);position:relative;overflow:hidden;transition:.35s ease;
+    }
+    .stir-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .stir-card::after{
+      content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-50px;bottom:-50px;
+      background:radial-gradient(circle,rgba(168,135,229,.30),transparent 65%);
+    }
+    .letter{font-family:"Playfair Display",serif;font-size:64px;line-height:1;color:#7b5bc8;margin-bottom:20px}
+    .stir-card h3{font-size:18px;margin:0 0 10px}
+    .stir-card p{color:var(--muted);line-height:1.75;font-size:14px;margin:0}
+
+    .manifesto{
+      display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;
+      background:linear-gradient(135deg,rgba(62,40,96,.96),rgba(101,70,164,.96) 62%,rgba(178,136,183,.92));
+      color:white;border-radius:36px;padding:44px;box-shadow:0 30px 90px rgba(68,46,99,.24);position:relative;overflow:hidden;
+    }
+    .manifesto::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);animation:shine 6s infinite}
+    @keyframes shine{60%,100%{transform:translateX(100%)}}
+    .manifesto h2{font-size:clamp(32px,4vw,52px);line-height:1.18;margin:0 0 18px}
+    .manifesto p{color:rgba(255,255,255,.75);line-height:1.9}
+    .question-stack{display:grid;gap:11px}
+    .question{
+      padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:800;
+      backdrop-filter:blur(10px)
+    }
+
+    .curriculum-wrap{margin-top:48px;display:grid;gap:16px}
+    details.module{
+      border:1px solid var(--line);background:rgba(255,255,255,.68);border-radius:24px;overflow:hidden;
+      box-shadow:0 10px 34px rgba(91,61,137,.07);transition:.3s ease
+    }
+    details.module[open]{background:rgba(255,255,255,.88);box-shadow:var(--shadow2)}
+    summary{
+      list-style:none;cursor:pointer;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px
+    }
+    summary::-webkit-details-marker{display:none}
+    .module-head{display:flex;align-items:center;gap:16px}
+    .module-no{
+      width:62px;height:62px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(145deg,#ede4f8,#fff);color:#6f52b2;font-weight:900;font-size:12px;
+      border:1px solid rgba(113,80,200,.1)
+    }
+    .module-title strong{display:block;font-size:17px}
+    .module-title span{font-size:12px;color:#8a7e92;font-weight:700}
+    .plus{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f4eef9;color:#7150c8;font-size:20px;transition:.3s}
+    details[open] .plus{transform:rotate(45deg)}
+    .module-content{padding:0 24px 24px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .ep{
+      padding:18px;border-radius:18px;background:#fbf9fd;border:1px solid rgba(113,80,200,.08)
+    }
+    .ep b{display:block;font-size:14px;margin-bottom:8px}
+    .ep p{margin:0;color:#817689;font-size:12px;line-height:1.75}
+    .ep .core{margin-top:8px;color:#604a87;font-weight:800}
+
+    .bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+    .bonus{padding:22px;border-radius:22px;background:white;border:1px solid var(--line);box-shadow:var(--shadow2)}
+    .bonus small{font-weight:900;color:#8e70ce;letter-spacing:.12em}
+    .bonus h3{font-size:16px;margin:10px 0 0}
+
+    .price-card{
+      margin-top:42px;padding:38px;border-radius:32px;
+      background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(243,236,250,.92));
+      border:1px solid rgba(113,80,200,.13);box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;position:relative;overflow:hidden;
+    }
+    .price-card::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#dccaf3,transparent 67%);opacity:.8}
+    .price-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .tag{font-size:11px;font-weight:900;padding:8px 10px;border-radius:999px;background:white;color:#7052b0;border:1px solid rgba(113,80,200,.1)}
+    .price-line{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+    .price{font-size:56px;font-weight:900;letter-spacing:-.04em;color:#4d2f91}
+    .price small{font-size:18px}
+    .original{font-size:16px;color:#9a909f;text-decoration:line-through;font-weight:700;margin-bottom:8px}
+    .deadline{margin-top:10px;color:#685a74;font-size:13px;font-weight:800}
+
+    .final-cta{
+      margin:40px auto 100px; width:min(1180px,calc(100% - 40px)); border-radius:38px; padding:65px 30px;
+      background:
+        radial-gradient(circle at 20% 0%,rgba(216,199,243,.42),transparent 30%),
+        linear-gradient(135deg,#23192e,#4d3474 58%,#745590);
+      color:white;text-align:center;position:relative;overflow:hidden;box-shadow:0 35px 100px rgba(48,31,67,.28)
+    }
+    .final-cta h2{font-size:clamp(34px,5vw,60px);margin:0 0 16px;letter-spacing:-.04em}
+    .final-cta p{color:rgba(255,255,255,.7);line-height:1.8;max-width:680px;margin:0 auto 28px}
+    .final-cta .btn-primary{background:white;color:#442d70}
+    .fineprint{font-size:11px;color:#a39aa9;line-height:1.7;text-align:center;margin:26px auto 60px;max-width:700px}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    @media (max-width:900px){
+      .nav-links{display:none}
+      .hero{padding-top:125px}
+      .hero-grid,.manifesto,.price-card{grid-template-columns:1fr}
+      .hero-visual{min-height:520px}
+      .stir-grid{grid-template-columns:1fr 1fr}
+      .bonus-grid{grid-template-columns:1fr 1fr}
+      .module-content{grid-template-columns:1fr}
+      .price-card .btn-primary{width:100%}
+    }
+    @media (max-width:600px){
+      .container{width:min(100% - 26px,1180px)}
+      .section{padding:72px 0}
+      .nav{top:10px}
+      .brand{font-size:13px}
+      .nav-cta{font-size:12px;padding:11px 13px}
+      .hero{min-height:auto}
+      h1{font-size:46px}
+      .hero-sub{font-size:18px}
+      .hero-visual{min-height:440px}
+      .dashboard{inset:28px 0 0 0;padding:15px}
+      .floating-tag.t2{right:0}
+      .stir-grid,.bonus-grid{grid-template-columns:1fr}
+      .manifesto{padding:28px 20px}
+      summary{padding:17px}
+      .module-no{width:48px;height:48px;border-radius:14px}
+      .module-title strong{font-size:14px}
+      .module-content{padding:0 17px 17px}
+      .price-card{padding:26px 20px}
+      .price{font-size:46px}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">S</span>
+      <span>美業方舟 林可心</span>
+    </a>
+    <div class="nav-links">
+      <a href="#stir">核心架構</a>
+      <a href="#curriculum">完整課綱</a>
+      <a href="#bonus">加值教材</a>
+      <a href="#price">早鳥方案</a>
+    </div>
+    <a class="nav-cta" href="#price">立即了解課程 ↗</a>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="pill"><span class="pulse"></span> 2026 BEAUTY BUSINESS × META ADS</span>
+          <h1><span class="gradient-text">STIR 美業 Meta<br>廣告投放實戰課</span></h1>
+          <div class="hero-sub">從 0 架設廣告 × 找到精準新客 × 建立可複製的獲客系統</div>
+          <p class="hero-desc">
+            這堂課不是教你「怎麼按廣告」，而是讓你真正搞懂：廣告要賣什麼、賣給誰、素材怎麼做、預算怎麼下、名單來了怎麼成交，以及數據不好時究竟要改哪裡。
+          </p>
+          <div class="hero-actions">
+            <a href="#curriculum" class="btn-primary">查看 22 堂完整課綱 ↘</a>
+            <a href="#price" class="btn-secondary">早鳥價 NT$8,888</a>
+          </div>
+          <div class="mini-proof">
+            <span><i></i> 適合美業老闆</span>
+            <span><i></i> 個人工作室</span>
+            <span><i></i> 店長／行銷人員</span>
+            <span><i></i> 零基礎可學</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>META ADS</span><span>BEAUTY BUSINESS</span><span>NEW CUSTOMER SYSTEM</span><span>PERSONA</span><span>OFFER</span><span>CPA</span><span>ROAS</span><span>LTV</span><span>NO SHOW</span>
+        <span>META ADS</span><span>BEAUTY BUSINESS</span><span>NEW CUSTOMER SYSTEM</span><span>PERSONA</span><span>OFFER</span><span>CPA</span><span>ROAS</span><span>LTV</span><span>NO SHOW</span>
+      </div>
+    </div>
+
+    <section class="section" id="stir">
+      <div class="container">
+        <div class="center reveal">
+          <div class="eyebrow">THE STIR FRAMEWORK</div>
+          <h2 class="section-title">不是先投廣告，<br>而是先把生意想清楚。</h2>
+          <p class="section-desc">四個模組環環相扣，從策略、流量、諮詢到營收，讓廣告不再只是「燒預算」，而是成為一套可以被追蹤、被複製、被放大的新客系統。</p>
+        </div>
+        <div class="stir-grid">
+          <article class="stir-card reveal"><div class="letter">S</div><h3>Strategy｜策略定位</h3><p>先搞懂市場、客群、品項與價格，再開始投廣告。</p></article>
+          <article class="stir-card reveal"><div class="letter">T</div><h3>Traffic｜流量獲取</h3><p>透過 Meta 廣告、素材與受眾，把真正有機會成交的人帶進來。</p></article>
+          <article class="stir-card reveal"><div class="letter">I</div><h3>Inquiry｜諮詢轉換</h3><p>讓流量進入有效諮詢，最後變成實際預約，而不是只有私訊數字。</p></article>
+          <article class="stir-card reveal"><div class="letter">R</div><h3>Revenue｜營收放大</h3><p>用成交率、留客率、LTV 與 ROAS，決定廣告是否能持續放大。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="manifesto reveal">
+          <div>
+            <div class="eyebrow" style="color:#d8c8ff">BEYOND THE AD BUTTON</div>
+            <h2>真正的問題，<br>從來不只是「廣告怎麼按」。</h2>
+            <p>你需要的是一套從素材、Meta 後台、客服成交到數據回收都彼此連動的完整系統。</p>
+          </div>
+          <div class="question-stack">
+            <div class="question">廣告要賣什麼？賣給誰？</div>
+            <div class="question">素材怎麼做，才會讓人停下來？</div>
+            <div class="question">預算怎麼下，才不會每天亂燒？</div>
+            <div class="question">名單來了，要怎麼變成預約與到店？</div>
+            <div class="question">數據不好，究竟是素材、Offer、受眾還是成交流程？</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">22 EPISODES / 8 MODULES</div>
+          <h2 class="section-title">從 0 到能獨立判斷、<br>獨立優化、獨立放大。</h2>
+          <p class="section-desc">8 大模組、22 堂實戰課。內容從廣告思維、帳戶建置、客群、Offer、素材、Ads Manager、數據診斷一路到客服成交與營收放大。</p>
+        </div>
+
+        <div class="curriculum-wrap">
+          <details class="module reveal" open>
+            <summary>
+              <div class="module-head"><div class="module-no">M 01</div><div class="module-title"><strong>廣告投放前，你的地基蓋好了嗎？</strong><span>思維 × 定價 × 損益平衡</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP01｜美業老闆為什麼廣告越投越貴？</b><p>完整成交漏斗、曝光/點擊/私訊/名單/預約/到店/成交差異、7 大燒錢問題。</p><p class="core">作業：畫出自己的「新客成交路徑」</p></div>
+              <div class="ep"><b>EP02｜開始投廣告前，先算清楚這筆生意</b><p>體驗價、成本毛利、新客取得成本、799/999/1499/1999 定價邏輯、引流品/利潤品/留客品、LTV。</p><p class="core">實戰：算出廣告損益平衡點</p></div>
+            </div>
+          </details>
+
+          <details class="module reveal">
+            <summary>
+              <div class="module-head"><div class="module-no">M 02</div><div class="module-title"><strong>Meta 廣告帳戶完整建置</strong><span>帳戶 × 資產 × 驗證 × 後台</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP03｜從 0 架設 Meta 廣告帳戶</b><p>Facebook、粉專、IG 專業帳號、Business Suite、Ads Manager、廣告帳號、連動與權限。</p></div>
+              <div class="ep"><b>EP04｜Meta Business Portfolio 資產組合設定</b><p>企業資產組合、粉專/IG/廣告帳號、人員與合作夥伴權限、多門店與代理商管理。</p></div>
+              <div class="ep"><b>EP05｜Meta 身分／企業驗證與帳戶安全</b><p>個人與企業驗證、2FA、管理員、安全、常見受限原因與基本停權處理思路。</p><p class="core">附：Meta 廣告資產安全檢查表</p></div>
+              <div class="ep"><b>EP06｜Meta Business Suite 後台完整導覽</b><p>收件匣、FB/IG 訊息、貼文/Reels、洞察、廣告、潛客、排程、權限與 Ads Manager 差異。</p></div>
+            </div>
+          </details>
+
+          <details class="module reveal">
+            <summary>
+              <div class="module-head"><div class="module-no">M 03</div><div class="module-title"><strong>投廣告之前，先找到「會買的人」</strong><span>Persona × Offer</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP07｜美業精準客群定位</b><p>年齡、地區、消費能力、興趣、行為、痛點、消費情境與購買動機；美容/美體/SPA/美甲/美睫/頭皮/除毛/體雕案例。</p><p class="core">作業：黃金客群 Persona</p></div>
+              <div class="ep"><b>EP08｜設計一個「看到就想預約」的體驗方案</b><p>痛點型、結果型、情境型、季節型、新客方案、贈品、限時限量與避免過度削價。</p><p class="core">實戰：完成可直接投放的 Beauty Offer</p></div>
+            </div>
+          </details>
+
+          <details class="module reveal">
+            <summary>
+              <div class="module-head"><div class="module-no">M 04</div><div class="module-title"><strong>會成交的廣告素材</strong><span>文案 × 圖像 × 短影音</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP09｜美業廣告文案公式</b><p>前 3 秒 Hook、痛點、情境、解法、信任、Offer、CTA，以及 FB/IG/Reels 差異。</p><p class="core">HOOK → PAIN → SOLUTION → PROOF → OFFER → CTA</p></div>
+              <div class="ep"><b>EP10｜美業廣告圖片怎麼做才有人停下來？</b><p>首圖、療程/老師/空間、價格型/痛點型/見證型素材、字量與 Canva 排版邏輯。</p></div>
+              <div class="ep"><b>EP11｜短影音廣告：前 3 秒決定你的廣告費</b><p>15/30 秒腳本、POV、痛點、ASMR、體驗、老闆出鏡、Before/After 與 CTA。</p><p class="core">附：10 組短影音廣告腳本公式</p></div>
+            </div>
+          </details>
+
+          <details class="module reveal">
+            <summary>
+              <div class="module-head"><div class="module-no">M 05</div><div class="module-title"><strong>正式進入 Meta Ads Manager</strong><span>目標 × 受眾 × 預算 × 架構</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP12｜Ads Manager 廣告管理員完整操作</b><p>Campaign / Ad Set / Ad 三層架構、命名、預算、排程、素材、CTA、預覽與發布。</p></div>
+              <div class="ep"><b>EP13｜Meta 廣告目標到底怎麼選？</b><p>Awareness、Traffic、Engagement、Leads、Sales；私訊、表單、網站與不同階段目標。</p><p class="core">不是最便宜，而是最接近營收。</p></div>
+              <div class="ep"><b>EP14｜美業受眾設定實戰</b><p>地區、年齡、性別、興趣、廣泛、自訂、類似、排除、新舊客與商圈半徑。</p></div>
+              <div class="ep"><b>EP15｜預算到底怎麼下？小資也能投 Meta</b><p>300/500/1000 日預算、ABO/CBO、測試期、加預算時機、學習期、新店與成熟店差異。</p></div>
+            </div>
+          </details>
+
+          <details class="module reveal">
+            <summary>
+              <div class="module-head"><div class="module-no">M 06</div><div class="module-title"><strong>真正開始投：美業廣告實戰</strong><span>第一支廣告 × 表單 × 私訊</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP16｜從 0 建立第一支美業廣告</b><p>完整螢幕實錄：Campaign → Ad Set → 受眾 → 預算 → 素材 → 文案 → CTA → 檢查 → 發布。</p></div>
+              <div class="ep"><b>EP17｜Meta 潛在顧客表單廣告</b><p>Instant Form、問題設計、有效名單率、垃圾名單、隱私政策、Thank You Page 與名單追蹤。</p></div>
+              <div class="ep"><b>EP18｜Messenger／Instagram 私訊廣告</b><p>Messenger、IG Direct、歡迎訊息、快速回覆、FAQ、第一句話與私訊到預約流程。</p></div>
+            </div>
+          </details>
+
+          <details class="module reveal">
+            <summary>
+              <div class="module-head"><div class="module-no">M 07</div><div class="module-title"><strong>數據優化：判斷廣告到底哪裡有問題</strong><span>Metrics × Diagnosis</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP19｜美業老闆一定要看懂的 Meta 廣告數據</b><p>CPM、CTR、CPC、CPL、Frequency、Leads、Cost per Result、預約率、到店率、CPA、ROAS、LTV。</p><p class="core">建立完整「曝光 → 留客」數據漏斗</p></div>
+              <div class="ep"><b>EP20｜廣告不好，到底要關還是繼續跑？</b><p>CPM 高、CTR 低、CTR 高沒名單、名單多不預約、No Show、到店不成交、留客差的診斷邏輯。</p></div>
+            </div>
+          </details>
+
+          <details class="module reveal">
+            <summary>
+              <div class="module-head"><div class="module-no">M 08</div><div class="module-title"><strong>從廣告名單真正變成營收</strong><span>客服 × 預約 × 留客 × 放大</span></div></div><div class="plus">+</div>
+            </summary>
+            <div class="module-content">
+              <div class="ep"><b>EP21｜廣告有名單了，為什麼還是沒有客人？</b><p>黃金回覆時間、LINE/IG 成交、需求探索、已讀追蹤、預約提醒、No Show、訂金與客服 SOP。</p><p class="core">附：美業新客客服成交話術</p></div>
+              <div class="ep"><b>EP22｜STIR 最終實戰：打造你的美業廣告獲客系統</b><p>S 策略 → T 流量 → I 諮詢 → R 營收，串聯品項、素材、Meta、客服、預約、到店、成交、留客、再行銷與預算放大。</p><p class="core">建立《STIR 美業廣告戰情表》</p></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bonus">
+      <div class="container">
+        <div class="center reveal">
+          <div class="eyebrow">BONUS TOOLKIT</div>
+          <h2 class="section-title">不是只有看課，<br>而是直接帶走可落地的工具。</h2>
+        </div>
+        <div class="bonus-grid">
+          <div class="bonus reveal"><small>BONUS 01</small><h3>Meta 廣告帳戶建置 Checklist</h3></div>
+          <div class="bonus reveal"><small>BONUS 02</small><h3>美業黃金客群 Persona 表</h3></div>
+          <div class="bonus reveal"><small>BONUS 03</small><h3>體驗價 Offer 設計表</h3></div>
+          <div class="bonus reveal"><small>BONUS 04</small><h3>廣告素材企劃表</h3></div>
+          <div class="bonus reveal"><small>BONUS 05</small><h3>Meta 廣告數據健檢表</h3></div>
+          <div class="bonus reveal"><small>BONUS 06</small><h3>新客私訊成交 SOP</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="price">
+      <div class="container">
+        <div class="price-card reveal">
+          <div>
+            <div class="price-meta"><span class="tag">EARLY BIRD</span><span class="tag">前 100 名</span><span class="tag">截止 2026.10.30</span></div>
+            <div class="price-line"><div class="price"><small>NT$</small> 8,888</div><div class="original">原價 NT$14,000</div></div>
+            <div class="deadline">名額有限｜早鳥優惠至 2026 年 10 月 30 日</div>
+          </div>
+          <a class="btn-primary" href="#apply">我要卡位早鳥名額 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta reveal" id="apply">
+      <div class="eyebrow" style="color:#d9c9ff;justify-content:center">BUILD YOUR BEAUTY ACQUISITION SYSTEM</div>
+      <h2>停止憑感覺投廣告。</h2>
+      <p>把你的品項、客群、素材、Meta 投放、客服、預約、到店、成交與留客串成一套真正屬於自己的 STIR 美業新客成交系統。</p>
+      <a href="https://lin.ee/z4Heakl" class="btn-primary" target="_blank" rel="noopener noreferrer">立即加入官方 LINE 做諮詢 ↗</a>
+    </section>
+
+    <div class="fineprint">
+      STIR 美業 Meta 廣告投放實戰課｜本頁為課程招生 Landing Page 設計稿。實際報名連結、付款方式、開課日期與課程權益，可再依你的招生流程補上。
+    </div>
+  </main>
+
+  <script>
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+        }
+      })
+    },{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll',()=>{
+      nav.style.transform = `translateX(-50%) translateY(${window.scrollY>60 ? '0' : '0'})`;
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click',function(e){
+        const target=document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    });
+  </script>
+</body>
+</html>
